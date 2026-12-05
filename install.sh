@@ -27,6 +27,7 @@ ln -s -f ~/.dotfiles/.config/nvim .
 ln -s -f ~/.dotfiles/.config/zed .
 ln -s -f ~/.dotfiles/.config/tmuxinator .
 ln -s -f ~/.dotfiles/.config/terminal .
+ln -s -f -n ~/.dotfiles/.config/rex .
 ln -s -f ~/terminal/agent-control/terminal ~/.local/bin/terminal
 
 mkdir -p "$HOME/Library/Application Support/lazygit"

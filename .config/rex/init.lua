@@ -1,0 +1,2 @@
+-- Bindings here only work while Rex is in front. Hotkeys that work from any
+-- app, like alt+space for the quick terminal, are set in Rex's Settings.
