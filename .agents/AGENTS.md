@@ -21,15 +21,14 @@ had an agent running on them. I usually launch new tasks using this tool, which 
 AI agent with an initial prompt so it starts working on the task I set out for it.
 
 ### Ghostty Agents (~/terminal)
-My personal macOS fork of Ghostty with a tab sidebar, installed as `/Applications/Ghostty Agents.app`. Not in use right now (see Herdr).
+My personal macOS fork of Ghostty with a tab sidebar, installed as `/Applications/Ghostty Agents.app`. Not in use right now (see Rex).
 Maintained as a small patch stack on stable Ghostty release tags. Agents running in its panes can be listed, read, and driven with
 `agent-control sessions|screen|send|wait|key|close` (lives in `~/terminal/agent-control`).
 
-### Herdr
-The terminal my agents run in: the Herdr app (`herdr-app`) on top of herdr-core (`hc`). Each task is a Herdr space, opened in the background by task-manager.
-Drive other agents with `hc` (`hc --skill`) and change the window with `herdr-app` (`herdr-app --skill`). Your own terminal is `$HC_TERMINAL_ID`.
-Keep Herdr as stock as possible: don't clone its shipped layouts or mods unless there's no other way. My own Herdr files (keys, themes, layout, mods)
-live in `~/.dotfiles/.config/herdr-app/`, symlinked into `~/.config/herdr-app/`; Herdr only notices an edit after `touch -h` on the link.
+### Rex
+The terminal my agents run in. Each task is a Rex session named after its worktree folder, opened in the background by task-manager.
+Drive other agents and panes with `rex` (the `rex` skill). Your own pane is `$REX_BLOCK`.
+My Rex config is `~/.dotfiles/.config/rex/init.lua`, symlinked into `~/.config/rex/`; run `rex config reload` after editing it. Themes and other app settings live in Rex's Settings, not in a file.
 
 ## My workflow
 - Editor: nvim

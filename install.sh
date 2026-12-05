@@ -75,6 +75,8 @@ rmdir ~/.agents/skills ~/.agents 2>/dev/null || true
 ln -s -f ~/agent/agent ~/.local/bin/agent
 ln -s -f ~/terminal/agent-control/agent-control ~/.local/bin/agent-control
 ln -s -f ~/notion/notion ~/.local/bin/notion
+# Rex only puts `rex` on PATH inside its own terminals; apps and other shells find it here.
+ln -s -f "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" ~/.local/bin/rex
 
 cd ~
 
