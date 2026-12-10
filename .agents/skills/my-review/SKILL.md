@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 I'm about to review your work. I'll give you file paths or code snippets. For each one, give me a one- or two-sentence summary of what the change does, in simple, clear language. Don't explain why you made it unless I ask. Don't edit anything unless I ask.
 
-Before answering about a file, read all of it and the code that calls or is called by what changed, not just the diff: a gap is often outside the changed lines.
+Don't judge a file's changes alone: read the whole file, and search the codebase for anything the changes duplicate, contradict, or leave out of step (code, types, comments, docs, UI text).
 
 If I give you a folder's path, instead process each file inside it as if I had asked about each one individually.
 
