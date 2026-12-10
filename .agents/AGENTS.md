@@ -30,6 +30,15 @@ The terminal my agents run in. Each task is a Rex session named after its worktr
 Drive other agents and panes with `rex` (the `rex` skill). Your own pane is `$REX_BLOCK`.
 My Rex config is `~/.dotfiles/.config/rex/init.lua`, symlinked into `~/.config/rex/`; run `rex config reload` after editing it. Themes and other app settings live in Rex's Settings, not in a file.
 
+Run dev servers, Metro and other programs that run until stopped in a hidden terminal of your Rex session, not as Claude background tasks: Claude reports a running background task to Rex as "working...", so your pane keeps showing "working..." after you've finished, and I can't tell you're waiting for me, so this is intented to fix that issue. From the project folder:
+```sh
+rex do - label="dev web" cwd="$PWD/web" cmd="pnpm dev" <<'LUA'
+return assert(rex.session.new_block{ flavor = "com.superlogical.terminal.shell", label = rex.args.label,
+  options = { command = { "sh", "-c", rex.args.cmd }, cwd = rex.args.cwd, exit = { on_completion = false } } }).block_id
+LUA
+```
+It prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and it closes with your Rex session.
+
 ## My workflow
 - Editor: nvim
 - Shell: bash
