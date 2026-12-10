@@ -5,6 +5,8 @@ argument-hint: "[auto]"
 disable-model-invocation: true
 ---
 
+Run `rex do tag tag=reviewing` now, and `rex do tag tag=deploy` once I say I approve the changes. Skip both if `$REX_BLOCK` is unset.
+
 I'm about to review your work. I'll give you file paths or code snippets. For each one, give me a one- or two-sentence summary of what the change does, in simple, clear language. Don't explain why you made it unless I ask. Don't edit anything unless I ask.
 
 Don't judge a file's changes alone: read the whole file, and search the codebase for anything the changes duplicate, contradict, or leave out of step (code, types, comments, docs, UI text).

@@ -39,6 +39,8 @@ LUA
 ```
 It prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and it closes with your Rex session.
 
+Tag your tab so I can see in Rex's sidebar what it's waiting for: `rex do tag tag=reviewing` while I review your work, `tag=deploy` once I've approved it and until it's deployed, `tag=blocked` while you wait on someone or something else, and `tag=none` once none of these is true.
+
 ## My workflow
 - Editor: nvim
 - Shell: bash
