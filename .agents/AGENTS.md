@@ -39,7 +39,7 @@ LUA
 ```
 It prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and it closes with your Rex session.
 
-Tag your tab so I can see in Rex's sidebar what it's waiting for: `rex do tag tag=reviewing` while I review your work, `tag=deploy` once I've approved it and until it's deployed, `tag=blocked` while you wait on someone or something else, and `tag=none` once none of these is true.
+Rex tab tags show in its sidebar what a tab is waiting for. Most tabs have none: don't tag yours just because you finished or handed work over. Run `rex do tag tag=reviewing` only while I'm actually reviewing your work (e.g. I ran /my-review), and `tag=deploy` only once every review has passed and it's just waiting to be deployed. Never set `tag=blocked`; only I do. Clear a tag you set with `tag=none` once it no longer applies, e.g. once deployed.
 
 ## My workflow
 - Editor: nvim
