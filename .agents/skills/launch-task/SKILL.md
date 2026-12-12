@@ -8,11 +8,12 @@ description: Start a new task (a fresh worktree with its own agent working on a 
 A task is a worktree in `~/worktrees` with an agent running in its own Rex session. Start one with:
 
 ```bash
-task-manager launch [--project <name>] [--agent claude|codex] [--no-worktree] "<prompt>"
+task-manager launch [--project <name>] [--agent claude|codex] [--model <family>] [--no-worktree] "<prompt>"
 ```
 
 - `--project`: run `task-manager launch` with no arguments to list them; `mellow` is the default.
-- `--agent`: `claude` (default) or `codex`.
+- Omit `--agent` and `--model` to use Task Manager’s starred default. `--model sol` picks a family and infers the agent. Run `task-manager launch` to list families.
+- `--agent claude` or `--agent codex` alone uses that agent’s own default model.
 - `--no-worktree`: run in the project's main checkout. Refused if an agent is already live there.
 
 It names the branch, creates the worktree, opens a Rex session in the background and prints the worktree path.
