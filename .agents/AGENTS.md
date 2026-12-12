@@ -26,18 +26,15 @@ Maintained as a small patch stack on stable Ghostty release tags. Agents running
 `agent-control sessions|screen|send|wait|key|close` (lives in `~/terminal/agent-control`).
 
 ### Rex
-The terminal my agents run in. Each task is a Rex session named after its worktree folder, opened in the background by task-manager.
-Drive other agents and panes with `rex` (the `rex` skill). Your own pane is `$REX_BLOCK`.
+The terminal my agents run in. Each project is a Rex session (`mellow`, `dotfiles`...) and each task is a tab in it, opened in the background by task-manager.
+Drive other agents and panes with `rex` (the `rex` skill). Your own pane is `$REX_BLOCK`. Never `rex kill` a project's session: it closes every task in it.
 My Rex config is `~/.dotfiles/.config/rex/init.lua`, symlinked into `~/.config/rex/`; run `rex config reload` after editing it. Themes and other app settings live in Rex's Settings, not in a file.
 
-Run dev servers, Metro and other programs that run until stopped in a hidden terminal of your Rex session, not as Claude background tasks: Claude reports a running background task to Rex as "working...", so your pane keeps showing "working..." after you've finished, and I can't tell you're waiting for me, so this is intented to fix that issue. From the project folder:
+Run dev servers, Metro and other programs that run until stopped in a hidden terminal of your Rex session, not as Claude background tasks: Claude reports a running background task to Rex as "working...", so your pane keeps showing "working..." after you've finished, and I can't tell you're waiting for me:
 ```sh
-rex do - label="dev web" cwd="$PWD/web" cmd="pnpm dev" <<'LUA'
-return assert(rex.session.new_block{ flavor = "com.superlogical.terminal.shell", label = rex.args.label,
-  options = { command = { "sh", "-c", rex.args.cmd }, cwd = rex.args.cwd, exit = { on_completion = false } } }).block_id
-LUA
+rex do dev cmd="pnpm --dir web dev"
 ```
-It prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and it closes with your Rex session.
+It runs in the folder you were started in and prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and `rex block close <id>` stops it. It also closes when your pane closes, or when your tab moves to another session.
 
 Rex tab tags show in its sidebar what a tab is waiting for. Most tabs have none: don't tag yours just because you finished or handed work over. Run `rex do tag tag=reviewing` only while I'm actually reviewing your work (e.g. I ran /my-review), and `tag=deploy` only once every review has passed and it's just waiting to be deployed. Never set `tag=blocked`; only I do. Clear a tag you set with `tag=none` once it no longer applies, e.g. once deployed.
 

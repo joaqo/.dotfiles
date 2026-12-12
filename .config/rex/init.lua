@@ -46,3 +46,24 @@ rex.action{
 }
 
 rex.bind("alt+cmd+g", "tag")
+
+-- Runs a dev server in a hidden terminal, in the calling agent's folder. Rex can't tie a hidden terminal to a
+-- tab, so the terminal waits for the agent's pane to end and then closes itself.
+rex.action{
+  name = "dev",
+  title = "Run Dev Server",
+  args = { cmd = "string" },
+  run = function(ctx, args)
+    local agent = assert(rex.block.call(T, "process", { block_id = ctx.block_id })).foreground
+    local close_with_agent = '(rex wait "$0"; rex block close "$REX_BLOCK") >/dev/null 2>&1 & '
+    return assert(rex.session.new_block{
+      flavor = T .. ".shell",
+      label = agent.cwd:match("[^/]*$") .. ": " .. args.cmd,
+      options = {
+        command = { "sh", "-c", close_with_agent .. args.cmd, ctx.block_id },
+        cwd = agent.cwd,
+        exit = { on_completion = false },
+      },
+    }).block_id
+  end,
+}

@@ -5,7 +5,7 @@ description: Start a new task (a fresh worktree with its own agent working on a 
 
 # Launch a task
 
-A task is a worktree in `~/worktrees` with an agent running in its own Rex session. Start one with:
+A task is a worktree in `~/worktrees` with an agent running in its own tab of the project's Rex session. Start one with:
 
 ```bash
 task-manager launch [--project <name>] [--agent claude|codex] [--model <family>] [--no-worktree] "<prompt>"
@@ -16,7 +16,7 @@ task-manager launch [--project <name>] [--agent claude|codex] [--model <family>]
 - `--agent claude` or `--agent codex` alone uses that agent’s own default model.
 - `--no-worktree`: run in the project's main checkout. Refused if an agent is already live there.
 
-It names the branch, creates the worktree, opens a Rex session in the background and prints the worktree path.
+It names the branch, creates the worktree, opens a Rex tab in the background, then prints the worktree path and the ID of the agent's pane.
 
 ## The prompt
 
@@ -24,9 +24,9 @@ The new agent starts with no context, so the prompt must stand alone: the goal, 
 
 ## After launching
 
-Tell the user the worktree path. Its Rex session `<s>` is named after the worktree folder (see `rex ls`; use the ID when two share a name):
+Tell the user the worktree path. With the pane ID as `$P`:
 
-- `rex capture -s <s> --trim`: what its terminal shows now.
-- `rex send -s <s> "<message>" && rex send-key -s <s> enter`: send it a message.
+- `rex capture -s $P -b $P --trim`: what its terminal shows now.
+- `rex send -s $P -b $P "<message>" && rex send-key -s $P -b $P enter`: send it a message.
 - `agent transcript <id> --after <n> --wait`: wait until it has answered every message after `n`; exit 2 means it's asking something. Get `<id>` from `agent sessions --cwd-prefix <worktree>`, and `n` from the last line of `agent transcript <id> --limit 1` before you send.
-- `rex kill <s>`: stop it. Only when the user asks.
+- `rex block close -s $P $P`: stop it. Only when the user asks.

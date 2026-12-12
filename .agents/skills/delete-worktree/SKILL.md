@@ -1,6 +1,6 @@
 ---
 name: delete-worktree
-description: Delete the current worktree and its branch without merging — removes the worktree.
+description: Delete the current worktree and its branch without merging. Closes its Rex tab, so it must be the last step of a task.
 ---
 
 # Delete Worktree
@@ -14,13 +14,14 @@ The source is the current `HEAD` (may be a branch or a detached Codex worktree).
 1. Read source state: `git rev-parse --show-toplevel` (source worktree), `git branch --show-current` (source branch, may be empty). If the working tree is dirty, stop and confirm with the user — deleting discards uncommitted work.
 2. Find the main worktree (the one on the main branch). If the source *is* the main worktree, stop — never delete the main worktree.
 3. **Clean up resources this session/task spawned.** Only tear down what *this* work started — leave unrelated sims, tabs, and servers alone. Do the dev-server step before removing the worktree, or a live server will rewrite files into the path and leave an orphaned stub.
-   - **Dev servers**: stop any you started in this worktree, the way the project's AGENTS.md says, or kill them directly if it doesn't.
+   - **Dev servers**: stop any you started in this worktree, the way AGENTS.md says, or kill them directly if it doesn't.
    - **iOS simulators / Argent**: if you booted simulators or started Metro / simulator-servers this session, tear them down — `mcp__argent__stop-all-simulator-servers` with `devices` set to the ids you used, `mcp__argent__stop-metro` with the port of the Metro you started, then `xcrun simctl shutdown <udid>` for each sim *you* booted. Unscoped, the first stops every agent's devices and the second stops whatever Metro holds 8081. Don't touch sims you didn't boot.
    - **Chrome tabs**: close tabs you opened via the claude-in-chrome tools with `mcp__claude-in-chrome__tabs_close_mcp`. Don't close the user's other tabs.
-4. **Remove the worktree**: `cd` to the main worktree, `git worktree remove <source_worktree>`, then `git branch -d <source_branch>` if it had one. If `-d` refuses (unmerged work), report and suggest `-D` rather than force-deleting.
-5. Report what was removed.
-6. **Close this agent's Rex session** if `$REX_BLOCK` is set. Do this last, after reporting — it kills the running agent. Given a block, `rex kill` closes the whole session that holds it, so other panes in it (a lazygit split, a shell) go too.
+4. **Report** what you're about to remove. If `$REX_BLOCK` is unset (not running in Rex), say the terminal stays open.
+5. **Finish**: remove the worktree, delete the branch, and close this agent's Rex tab, in one final command. It must be one command: the agent's working directory is deleted and closing the tab kills the agent, so nothing can run after it. The tab's other panes (a lazygit split, a shell) go too. Never use `rex kill`: it closes the whole session, with every other task's agent in it. Omit `git branch -d` if the source had no branch, and omit the `rex window close` part if `$REX_BLOCK` is unset.
 
    ```bash
-   rex kill "$REX_BLOCK"
+   cd <main_worktree> && git worktree remove <source_worktree> && git branch -d <source_branch> && rex window close "$(rex whoami --json | jq -r .window_id)"
    ```
+
+   If it fails, the tab stays open: report the error. If `-d` refused (unmerged work), suggest `-D` rather than force-deleting.
