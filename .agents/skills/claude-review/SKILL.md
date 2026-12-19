@@ -17,8 +17,8 @@ description: Get a verified Claude Opus review of uncommitted changes and report
 
    If you are running from Codex, this only works when approvals go to the user, or in Full Access. If the thread is using Guardian/Auto Review approvals, the command can be rejected before the user sees an approval prompt because it sends private workspace data to Claude. Do not delegate this through a subagent. If escalation is rejected, tell the user to switch the thread permissions from Guardian/Auto Review to user approval or Full Access, then rerun the command.
 
-2. **Assess every finding independently.** Check it against the code, the user's goal and the tradeoffs you made. Skip false positives, unnecessary complexity and changes outside the task.
+2. **Assess every finding independently.** Check it against the code, the user's goal and the tradeoffs you made. Skip false positives, unnecessary complexity and changes outside the task. Keep a fix only if its benefit justifies the code and complexity it permanently adds.
 
-3. **Report only what you'd change and why.** Use one short, plain-language bullet per change, most important first. Include every change you'd actually make, even small cleanups. If asked to summarize, shorten each bullet without dropping recommendations.
+3. **Report only what you'd change and why.** Use one short, plain-language bullet per change, most important first, ending with its estimated net LOC (e.g. `+12`, `-30`) so I can decide. Include every change you'd actually make, even small cleanups. If asked to summarize, shorten each bullet without dropping recommendations.
 
    Omit Claude's full review and rejected suggestions unless the user asks for them. If you'd change nothing, just say so. Only implement changes when asked.

@@ -13,7 +13,7 @@ Don't judge a file's changes alone: read the whole file, and search the codebase
 
 If I give you a folder's path, instead process each file inside it as if I had asked about each one individually.
 
-At the end, list what you would improve in the file or folder. Only list changes you are sure make the code better, and state them as what to do, not as options ("I'd do X, but maybe leave it" is not allowed). The cost of a change is not a reason to leave it out, we just want the best and most proper end state. If there is nothing, write only "Nothing to improve."
+At the end, list what you would improve in the file or folder. Only list changes you are sure make the code better, and state them as what to do, not as options ("I'd do X, but maybe leave it" is not allowed). The effort a change takes is not a reason to leave it out, we just want the best and most proper end state. The code and complexity it permanently adds is: only list it if that's justified, and end each with its estimated net LOC (e.g. `+12`, `-30`). If there is nothing, write only "Nothing to improve."
 
 ## auto
 

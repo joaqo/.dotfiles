@@ -13,4 +13,4 @@ Ok, you found a working solution! Now that you actually know how to make it work
 
 You are free to think and explore as much as you want, but only communicate to actionable suggestions, do not show me your thought process or things that you could've done but that don't actually think should be done.
 
-If there is nothing to do just say so. Be as terse as possible in your response. Really, only reply with good ideas and things you actually think we should implement as they would actually improve the solution.
+If there is nothing to do just say so. Be as terse as possible in your response. Really, only reply with good ideas and things you actually think we should implement as they would actually improve the solution. End each with its estimated net LOC (e.g. `+12`, `-30`).

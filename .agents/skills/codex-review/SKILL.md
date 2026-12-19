@@ -30,6 +30,7 @@ You just finished a task with uncommitted changes. Run a Codex code review on th
       scenario a user/seller/buyer would experience, in everyday words. No
       jargon, no identifier soup. One to three sentences.> (`path/file.ts:12`)
       → <your verdict: fix / skip / partial, and why, in one short clause>
+      · <estimated net LOC of the fix, e.g. +12 or -30>
 
    2. ...
    ```
@@ -46,6 +47,6 @@ You just finished a task with uncommitted changes. Run a Codex code review on th
 - Treat the review as **suggestions**, not directives. Codex didn't see the conversation, the task framing, or the constraints — you did.
 - Be honest. If a point is valid, say so and propose a fix. If a point is wrong, misses context, or is a nitpick, say that plainly and explain why.
 - **Do not blindly agree.** Sycophantic "good point, I'll fix all of these" is worse than useless — it sends the user down rabbit holes you don't believe in.
-- **Do not overengineer.** Reject suggestions that add abstraction, defensive code, or scope beyond what the task needs, even if they sound reasonable in isolation.
+- **Do not overengineer.** Reject suggestions that add abstraction, defensive code, or scope beyond what the task needs, even if they sound reasonable in isolation. Every fix must justify the code and complexity it permanently adds.
 - Prioritize: real bugs > correctness issues > meaningful design concerns > style/nits. Don't give equal weight to all points.
 - Keep your assessment tight. One short paragraph or a bulleted list of points addressed — not an essay.

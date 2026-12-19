@@ -9,6 +9,8 @@ We generally tend to add too much code, so a good proxy to see if we can improve
 
 Don't hold back on suggesting large changes, restructures or refactors if they make the codebase simpler or more elegant. We care about the final state of the codebase more than the effort to get there.
 
+Every suggestion must justify the code and complexity it adds, and carry its estimated net LOC (e.g. `+12`, `-30`).
+
 Run one subagent per changed file (including untracked ones). Give each the task context and this framing. Let them read related code as needed.
 
-Review their feedback yourself, verify worthwhile findings, reconcile suggestions across files, and report your conclusions: what you would keep or change, why, and how that affects complexity. Our objective is to remove unnecessary added complexity. Neither you nor the subagents should make edits.
+Review their feedback yourself, verify worthwhile findings, reconcile suggestions across files, and report your conclusions: what you would keep or change, why, each change's estimated net LOC, and how that affects complexity. Our objective is to remove unnecessary added complexity. Neither you nor the subagents should make edits.

@@ -14,6 +14,6 @@ Don't hold back on large changes, restructures or refactors if they make the cod
 
 **Adding code or complexity is expensive. The burden of proof is on the addition.** Only implement changes whose benefits clearly outweigh their permanent maintenance cost. Even a legitimate bug can be cheaper to live with than its fix.
 
-After the last stage, run the project's static checks if it has them. Then give me one SHORT report, per stage: what you applied and what you skipped and why, also save anything you couldn't decide on what to do, and ask me what to do about them here.
+After the last stage, run the project's static checks if it has them. Then give me one SHORT report, per stage: what you applied and what you skipped and why, also save anything you couldn't decide on what to do, and ask me what to do about them here. Give every item its estimated net LOC (e.g. `+12`, `-30`).
 
 Plain language, no file dumps.
