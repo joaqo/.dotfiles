@@ -34,9 +34,9 @@ Run dev servers, Metro and other programs that run until stopped in a hidden ter
 ```sh
 rex do dev cmd="pnpm --dir web dev"
 ```
-It runs in the folder you were started in and prints the terminal's ID; read the URL with `rex capture -b <id> --trim --unwrap`. `rex block ls` lists it, and `rex block close <id>` stops it. It also closes when your pane closes, or when your tab moves to another session.
+It runs in the folder you were started in and prints the terminal's ID. The terminal stays in the session it started in even if your tab moves, so reach it with `-s <id>`: read the URL with `rex capture -s <id> -b <id> --trim --unwrap`, and stop it with `rex block close -s <id> <id>`. It also closes when your pane closes.
 
-Rex tab tags show in its sidebar what a tab is waiting for. Most tabs have none: don't tag yours just because you finished or handed work over. Run `rex do tag tag=reviewing` only while I'm actually reviewing your work (e.g. I ran /my-review), and `tag=deploy` only once every review has passed and it's just waiting to be deployed. Never set `tag=blocked`; only I do. Clear a tag you set with `tag=none` once it no longer applies, e.g. once deployed.
+Besides project sessions, two sessions group tabs by what they're waiting for: `🚀 Deploy Queue` and `✋ Waiting`. Most tabs stay in their project's session: don't move yours just because you finished or handed work over. Only once every review has passed and your work is just waiting to be deployed, move your tab to the Deploy Queue with `rex window move --to "🚀 Deploy Queue"`, and back to its project's session if it needs more work after all. Never move a tab into or out of Waiting; only I do.
 
 ## My workflow
 - Editor: nvim

@@ -5,7 +5,7 @@ argument-hint: "[auto]"
 disable-model-invocation: true
 ---
 
-Run `rex do tag tag=reviewing` now, and `rex do tag tag=deploy` only once I approve the changes and they're just waiting to be deployed. Skip both if `$REX_BLOCK` is unset.
+Once I approve the changes and they're just waiting to be deployed, move your tab to the Deploy Queue with `rex window move --to "🚀 Deploy Queue"`. Skip it if `$REX_BLOCK` is unset.
 
 I'm about to review your work. I'll give you file paths or code snippets. For each one, give me a one- or two-sentence summary of what the change does, in simple, clear language. Don't explain why you made it unless I ask. Don't edit anything unless I ask.
 
